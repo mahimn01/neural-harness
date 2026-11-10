@@ -1,0 +1,28 @@
+{
+  "tag": "validation__cand_G-nuisance_k1__s0",
+  "arm": "cand:G-nuisance@1",
+  "arm_desc": {
+    "kind": "candidate",
+    "name": "G-nuisance",
+    "k": 1.0,
+    "layer": 6
+  },
+  "split": "validation",
+  "n": 64,
+  "seed": 0,
+  "max_tokens": 8192,
+  "batch": 64,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 496.7,
+  "gen_tokens": 513594,
+  "agg_tok_s": 1034.0,
+  "accuracy": 0.046875,
+  "hit_cap": 61,
+  "loop": 40,
+  "median_tokens": 8192.0
+}

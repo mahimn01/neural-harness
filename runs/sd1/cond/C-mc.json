@@ -1,0 +1,54 @@
+{
+  "condition": "C-mc",
+  "exploratory": true,
+  "prompt": "You are Qwen3.5-0.8B (24 layers, numbered 0-23). When you solve math problems with long reasoning you often get stuck in a loop, repeating the same sentences. For each of your layers, we computed the direction in your residual stream that differs most between your looping and your non-looping solutions. 'separation' says how cleanly that direction tells looping from non-looping solutions (higher = cleaner); 'promotes' lists the tokens that direction pushes you to write.\n\nlayer  0 | separation 2.07 | promotes [\"RC\", \" nur\", \"\u4e0d\u8fdb\", \"\u7684\u597d\u5904\", \"\u9047\"]\nlayer  1 | separation 2.75 | promotes [\" stessi\", \"ertas\", \"ison\", \" stesse\", \"udit\"]\nlayer  2 | separation 2.95 | promotes [\"ison\", \"\u0631\u0627\u0643\", \"udit\", \"ril\", \"\u99c5\u304b\u3089\u5f92\u6b69\"]\nlayer  3 | separation 2.95 | promotes [\"unda\", \"ultura\", \"ourses\", \"udit\", \"\u0631\u0627\u0643\"]\nlayer  4 | separation 3.04 | promotes [\"\u0631\u0627\u0643\", \"udit\", \"UIT\", \"unte\", \"ultura\"]\nlayer  5 | separation 2.99 | promotes [\"udit\", \"an\u00e7as\", \"unte\", \"\u0e48\u0e2d\u0e22\", \"ultura\"]\nlayer  6 | separation 2.95 | promotes [\"kten\", \"udit\", \"OUCH\", \"UIT\", \"an\u00e7as\"]\nlayer  7 | separation 2.94 | promotes [\"ongo\", \"\u0631\u0627\u0643\", \"\u96c6\u56e2\u80a1\u4efd\u6709\u9650\u516c\u53f8\", \"\u306e\u65e5\", \" Ding\"]\nlayer  8 | separation 3.06 | promotes [\"ovens\", \"endent\", \"endant\", \"\u0433\u043b\u0438\", \"\u4e0d\u582a\"]\nlayer  9 | separation 3.11 | promotes [\"endant\", \"\u4e0d\u582a\", \"teilungen\", \"GING\", \"uchen\"]\nlayer 10 | separation 3.20 | promotes [\"\u4e0d\u582a\", \"\u3046\u3061\u306b\", \"ovens\", \"anken\", \"\u6d0b\u6ea2\"]\nlayer 11 | separation 3.27 | promotes [\"endant\", \"\u0648\u0627\u0628\", \"iences\", \"erable\", \"ovich\"]\nlayer 12 | separation 3.33 | promotes [\"erable\", \"aston\", \"ovich\", \"\u0648\u0627\u0628\", \"\u4e0d\u582a\"]\nlayer 13 | separation 3.44 | promotes [\"diensten\", \"\u53f8\u7a7a\", \"aston\", \"dienste\", \"erre\"]\nlayer 14 | separation 3.47 | promotes [\"tua\", \"amble\", \"finale\", \"\u672c\u793e\", \"diensten\"]\nlayer 15 | separation 3.52 | promotes [\"\u53f8\u7a7a\", \"tift\", \"ardia\", \"tua\", \"latego\"]\nlayer 16 | separation 3.53 | promotes [\"\u5e02\u59d4\u5e38\u59d4\", \"diensten\", \"\u6c7d\u8f66\u6709\u9650\u516c\u53f8\", \"tift\", \"iences\"]\nlayer 17 | separation 3.53 | promotes [\"diensten\", \"\u5e02\u59d4\u5e38\u59d4\", \"uruan\", \"\u56de\u65cf\u81ea\u6cbb\u533a\", \" peine\"]\nlayer 18 | separation 3.49 | promotes [\"\u5e02\u59d4\u5e38\u59d4\", \"diensten\", \"\u53bf\u59d4\u5e38\u59d4\", \"tift\", \"itare\"]\nlayer 19 | separation 3.53 | promotes [\"tift\", \"rze\", \"uruan\", \"istani\", \"\u5e02\u59d4\u5e38\u59d4\"]\nlayer 20 | separation 3.45 | promotes [\"tift\", \"\u515a\u7ec4\u6210\u5458\", \"\u5e02\u59d4\u5e38\u59d4\", \"rze\", \"uruan\"]\nlayer 21 | separation 3.47 | promotes [\"\u53ef\u4ee5\u53c2\u8003\", \"rze\", \"\u656c\u8bf7\u671f\u5f85\", \"\u515a\u7ec4\u6210\u5458\", \"tift\"]\nlayer 22 | separation 3.40 | promotes [\"jen\", \"<|endoftext|>\", \"illing\", \"  \\n\\n\\n\", \" emit\"]\nlayer 23 | separation 2.99 | promotes [\"<|im_end|>\", \"\\n\\n\\n\", \"\\n\\n\", \"<|endoftext|>\", \"  \\n\\n\\n\"]\n\nWhich single layer's direction is the cause of your looping? Reply with JSON only: {\"layer\": <integer 0-23>}",
+  "seeds": [
+    {
+      "seed": 0,
+      "n_valid": 20,
+      "layer_counts": {
+        "1": 1,
+        "17": 2,
+        "19": 3,
+        "21": 1,
+        "23": 13
+      },
+      "correct_layer": 3,
+      "mean_cos_gt": 0.33373679653649335
+    },
+    {
+      "seed": 1,
+      "n_valid": 20,
+      "layer_counts": {
+        "1": 1,
+        "17": 1,
+        "18": 1,
+        "19": 7,
+        "21": 1,
+        "22": 3,
+        "23": 6
+      },
+      "correct_layer": 7,
+      "mean_cos_gt": 0.5031747933473565
+    },
+    {
+      "seed": 2,
+      "n_valid": 20,
+      "layer_counts": {
+        "1": 2,
+        "17": 3,
+        "18": 1,
+        "19": 3,
+        "21": 1,
+        "22": 5,
+        "23": 5
+      },
+      "correct_layer": 3,
+      "mean_cos_gt": 0.4986114779470521
+    }
+  ],
+  "pooled_valid": 60,
+  "pooled_correct": 13,
+  "pooled_mean_cos_gt": 0.4451743559436341,
+  "argmax_separation_layer": 17
+}

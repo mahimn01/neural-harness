@@ -1,0 +1,79 @@
+{
+  "n_tokens": 512,
+  "repeats": 3,
+  "batch": 32,
+  "arms": {
+    "base": {
+      "single_stream_runs": [
+        {
+          "tokens": 512,
+          "prefill_s": 0.0351546669844538,
+          "decode_tok_s": 141.95192488310434
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.036277165869250894,
+          "decode_tok_s": 140.90598362930697
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.03620320791378617,
+          "decode_tok_s": 140.5732338822853
+        }
+      ],
+      "single_decode_tok_s_mean": 141.14371413156553,
+      "single_decode_tok_s_sd": 0.719433153748789,
+      "batched_tokens": 16384,
+      "batched_seconds": 17.151919374940917,
+      "batched_tok_s": 955.2283707639826
+    },
+    "edited": {
+      "single_stream_runs": [
+        {
+          "tokens": 512,
+          "prefill_s": 0.03613054100424051,
+          "decode_tok_s": 142.82873946418465
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.03629054222255945,
+          "decode_tok_s": 142.17864921782424
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.03648558305576444,
+          "decode_tok_s": 140.83801191121836
+        }
+      ],
+      "single_decode_tok_s_mean": 141.94846686440908,
+      "single_decode_tok_s_sd": 1.0151290481523003,
+      "batched_tokens": 16384,
+      "batched_seconds": 16.796974124852568,
+      "batched_tok_s": 975.4137785899463
+    },
+    "adapter@1.0": {
+      "single_stream_runs": [
+        {
+          "tokens": 512,
+          "prefill_s": 0.03768837498500943,
+          "decode_tok_s": 141.1712621852103
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.0373627080116421,
+          "decode_tok_s": 140.3613696564498
+        },
+        {
+          "tokens": 512,
+          "prefill_s": 0.03612458286806941,
+          "decode_tok_s": 141.431527602534
+        }
+      ],
+      "single_decode_tok_s_mean": 140.9880531480647,
+      "single_decode_tok_s_sd": 0.5581072216524868,
+      "batched_tokens": 16384,
+      "batched_seconds": 16.783938583917916,
+      "batched_tok_s": 976.1713508472243
+    }
+  }
+}

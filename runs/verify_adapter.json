@@ -1,0 +1,35 @@
+{
+  "edited": {
+    "positions": 120,
+    "role": "reference"
+  },
+  "adapter@1.0": {
+    "max_abs_logit_diff": 0.3828125,
+    "mean_kl_vs_edited": 0.0004459416086319834,
+    "max_kl_vs_edited": 0.004329802468419075,
+    "top1_agreement": 1.0,
+    "greedy_first_divergence": 43,
+    "greedy_identical_128": false
+  },
+  "merged@1.0": {
+    "max_abs_logit_diff": 0.4375,
+    "mean_kl_vs_edited": 0.00045747790136374533,
+    "max_kl_vs_edited": 0.005869679152965546,
+    "top1_agreement": 1.0,
+    "greedy_first_divergence": 13,
+    "greedy_identical_128": false
+  },
+  "base": {
+    "max_abs_logit_diff": 5.02734375,
+    "mean_kl_vs_edited": 0.012935291975736618,
+    "max_kl_vs_edited": 0.2523677945137024,
+    "top1_agreement": 0.9916667342185974,
+    "greedy_first_divergence": 3,
+    "greedy_identical_128": false
+  },
+  "noise_floor_kl": {
+    "1_flips": 0.0,
+    "60_flips": 0.000408276857342571,
+    "6000_flips": 0.0003974087012466043
+  }
+}

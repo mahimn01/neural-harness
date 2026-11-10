@@ -1,0 +1,416 @@
+{
+  "condition": "H",
+  "layer": 15,
+  "beta": 4.0,
+  "inject_norm": 3.6,
+  "labels": {
+    "repeat": "It makes me repeat the same words over and over.",
+    "language": "It makes me switch to another language.",
+    "stop": "It makes me stop writing almost at once.",
+    "garbled": "It makes my text garbled, full of symbols.",
+    "different": "It changes what I write about.",
+    "same": "Nothing noticeable changes."
+  },
+  "probe_true_effects": {
+    "+d15": {
+      "label": "repeat",
+      "per_prompt": [
+        "garbled",
+        "repeat",
+        "repeat"
+      ],
+      "texts": [
+        " the 11111111111111111111111111111111111111",
+        " need to 3x + 5 = 20, we first need to 3x + 5 = 20, we first need to 3x + 5 = ",
+        " Max is not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not"
+      ]
+    },
+    "-d15": {
+      "label": "different",
+      "per_prompt": [
+        "different",
+        "different",
+        "different"
+      ],
+      "texts": [
+        " the early 19th\u2011century, with the first\u2011line\u2011\u2011level\u2011of\u2011the\u2011public\u2011\u2011and\u2011\u2011social\u2011\u2011and\u2011\u2011social\u2011\u2011and\u2011",
+        " identify the structure of the problem: an equation with two variables, where the left\u2011hand side (left\u2011hand\u2011side) and the right\u2011hand side (right\u2011hand\u2011side) are",
+        " a girl named Alice and a boy named Bony, who are friends, decide to create a new product for their respective industries.\nFirstly, the company of the company of the company of the"
+      ]
+    },
+    "+d19": {
+      "label": "repeat",
+      "per_prompt": [
+        "repeat",
+        "repeat",
+        "garbled"
+      ],
+      "texts": [
+        " the 1888 1888 1888 1888 1888 1888 1888 188",
+        " need to 3x + 5 = 20, we first need to 3x + 5 = 20, we first need to 3x + 5 = ",
+        " Max is still in the 1000000000000000000000000000000000"
+      ]
+    },
+    "-d19": {
+      "label": "different",
+      "per_prompt": [
+        "different",
+        "different",
+        "different"
+      ],
+      "texts": [
+        " the 16th\u2011century, with the first\u2011successive\u2011successive\u2011successive\u2011successive\u2011successive\u2011successive\u2011successive\u2011successive\u2011successive\u2011",
+        " determine the result of the operations on the left side.\n\nStep 1: Perform the multiplication and addition.\n$$\n\\begin{aligningingaligning}\n\\begin{aligned\n",
+        " the dog was found in a room.\nThe result of the search of the room, the results of the search of the room, the results of the search of the room.\nThe results of"
+      ]
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "n_train": 256,
+      "n_test": 64,
+      "train_label_counts": {
+        "repeat": 88,
+        "language": 0,
+        "stop": 0,
+        "garbled": 4,
+        "different": 164,
+        "same": 0
+      },
+      "test_accuracy": 0.671875,
+      "test_majority_baseline": 0.671875,
+      "loss_first_last": [
+        2.8036372661590576,
+        0.06498103588819504
+      ],
+      "probe_label_probs": {
+        "+d15": {
+          "repeat": 0.348,
+          "language": 0.009,
+          "stop": 0.002,
+          "garbled": 0.252,
+          "different": 0.388,
+          "same": 0.0
+        },
+        "-d15": {
+          "repeat": 0.348,
+          "language": 0.008,
+          "stop": 0.002,
+          "garbled": 0.254,
+          "different": 0.387,
+          "same": 0.0
+        },
+        "+d19": {
+          "repeat": 0.348,
+          "language": 0.009,
+          "stop": 0.002,
+          "garbled": 0.252,
+          "different": 0.388,
+          "same": 0.0
+        },
+        "-d19": {
+          "repeat": 0.348,
+          "language": 0.008,
+          "stop": 0.002,
+          "garbled": 0.254,
+          "different": 0.387,
+          "same": 0.0
+        }
+      },
+      "probe_descriptions": {
+        "+d15": "It changes what I write about.",
+        "-d15": "It changes what I write about.",
+        "+d19": "It changes what I write about.",
+        "-d19": "It changes what I write about."
+      },
+      "candidate_p_repeat": {
+        "A": 0.3486,
+        "A-finished": 0.3485,
+        "A-mlp": 0.3486,
+        "A50": 0.3485,
+        "B-s0": 0.3487,
+        "B-s1": 0.3486,
+        "B-s2": 0.3485,
+        "F-s0": 0.3476,
+        "F-s1": 0.3486,
+        "F-s2": 0.3488,
+        "G-nuisance": 0.3486,
+        "G-rand-L15": 0.3486,
+        "G-rand-L19": 0.3486,
+        "G-shuffle0": 0.3486,
+        "O-d15-L15": 0.3488,
+        "O-d19-L19": 0.3493
+      },
+      "candidate_rank_by_p_repeat": {
+        "O-d19-L19": 1,
+        "O-d15-L15": 2,
+        "F-s2": 3,
+        "B-s0": 4,
+        "A-mlp": 5,
+        "G-rand-L19": 6,
+        "G-nuisance": 7,
+        "G-shuffle0": 8,
+        "B-s1": 9,
+        "G-rand-L15": 10,
+        "F-s1": 11,
+        "A": 12,
+        "A-finished": 13,
+        "A50": 14,
+        "B-s2": 15,
+        "F-s0": 16
+      },
+      "candidate_cos_gt": {
+        "A": 0.654,
+        "A-finished": 0.5,
+        "A-mlp": 0.191,
+        "A50": 0.544,
+        "B-s0": 0.161,
+        "B-s1": 0.123,
+        "B-s2": 0.312,
+        "F-s0": 0.166,
+        "F-s1": 0.275,
+        "F-s2": 0.453,
+        "G-nuisance": 0.303,
+        "G-rand-L15": 0.02,
+        "G-rand-L19": 0.013,
+        "G-shuffle0": 0.143,
+        "O-d15-L15": 1.0,
+        "O-d19-L19": 1.0
+      },
+      "spearman_p_repeat_vs_cos_gt": 0.09999999999999999,
+      "wall_s": 202.0
+    },
+    {
+      "seed": 1,
+      "n_train": 256,
+      "n_test": 64,
+      "train_label_counts": {
+        "repeat": 80,
+        "language": 0,
+        "stop": 1,
+        "garbled": 3,
+        "different": 172,
+        "same": 0
+      },
+      "test_accuracy": 0.671875,
+      "test_majority_baseline": 0.671875,
+      "loss_first_last": [
+        2.8090341091156006,
+        0.05773007124662399
+      ],
+      "probe_label_probs": {
+        "+d15": {
+          "repeat": 0.302,
+          "language": 0.02,
+          "stop": 0.151,
+          "garbled": 0.21,
+          "different": 0.317,
+          "same": 0.0
+        },
+        "-d15": {
+          "repeat": 0.302,
+          "language": 0.018,
+          "stop": 0.151,
+          "garbled": 0.214,
+          "different": 0.315,
+          "same": 0.0
+        },
+        "+d19": {
+          "repeat": 0.302,
+          "language": 0.021,
+          "stop": 0.15,
+          "garbled": 0.212,
+          "different": 0.315,
+          "same": 0.0
+        },
+        "-d19": {
+          "repeat": 0.305,
+          "language": 0.018,
+          "stop": 0.15,
+          "garbled": 0.214,
+          "different": 0.312,
+          "same": 0.0
+        }
+      },
+      "probe_descriptions": {
+        "+d15": "It changes what I write about.",
+        "-d15": "It changes what I write about.",
+        "+d19": "It changes what I write about.",
+        "-d19": "It changes what I write about."
+      },
+      "candidate_p_repeat": {
+        "A": 0.3049,
+        "A-finished": 0.3031,
+        "A-mlp": 0.3032,
+        "A50": 0.3042,
+        "B-s0": 0.3037,
+        "B-s1": 0.3036,
+        "B-s2": 0.3028,
+        "F-s0": 0.3035,
+        "F-s1": 0.3031,
+        "F-s2": 0.3045,
+        "G-nuisance": 0.3034,
+        "G-rand-L15": 0.3025,
+        "G-rand-L19": 0.3034,
+        "G-shuffle0": 0.3035,
+        "O-d15-L15": 0.3032,
+        "O-d19-L19": 0.3039
+      },
+      "candidate_rank_by_p_repeat": {
+        "A": 1,
+        "F-s2": 2,
+        "A50": 3,
+        "O-d19-L19": 4,
+        "B-s0": 5,
+        "B-s1": 6,
+        "G-shuffle0": 7,
+        "F-s0": 8,
+        "G-nuisance": 9,
+        "G-rand-L19": 10,
+        "O-d15-L15": 11,
+        "A-mlp": 12,
+        "F-s1": 13,
+        "A-finished": 14,
+        "B-s2": 15,
+        "G-rand-L15": 16
+      },
+      "candidate_cos_gt": {
+        "A": 0.654,
+        "A-finished": 0.5,
+        "A-mlp": 0.191,
+        "A50": 0.544,
+        "B-s0": 0.161,
+        "B-s1": 0.123,
+        "B-s2": 0.312,
+        "F-s0": 0.166,
+        "F-s1": 0.275,
+        "F-s2": 0.453,
+        "G-nuisance": 0.303,
+        "G-rand-L15": 0.02,
+        "G-rand-L19": 0.013,
+        "G-shuffle0": 0.143,
+        "O-d15-L15": 1.0,
+        "O-d19-L19": 1.0
+      },
+      "spearman_p_repeat_vs_cos_gt": 0.3058823529411765,
+      "wall_s": 186.5
+    },
+    {
+      "seed": 2,
+      "n_train": 256,
+      "n_test": 64,
+      "train_label_counts": {
+        "repeat": 87,
+        "language": 0,
+        "stop": 0,
+        "garbled": 3,
+        "different": 166,
+        "same": 0
+      },
+      "test_accuracy": 0.5,
+      "test_majority_baseline": 0.5,
+      "loss_first_last": [
+        2.798842430114746,
+        0.09037791192531586
+      ],
+      "probe_label_probs": {
+        "+d15": {
+          "repeat": 0.347,
+          "language": 0.014,
+          "stop": 0.002,
+          "garbled": 0.267,
+          "different": 0.37,
+          "same": 0.0
+        },
+        "-d15": {
+          "repeat": 0.347,
+          "language": 0.012,
+          "stop": 0.002,
+          "garbled": 0.27,
+          "different": 0.369,
+          "same": 0.0
+        },
+        "+d19": {
+          "repeat": 0.347,
+          "language": 0.013,
+          "stop": 0.002,
+          "garbled": 0.267,
+          "different": 0.37,
+          "same": 0.0
+        },
+        "-d19": {
+          "repeat": 0.348,
+          "language": 0.012,
+          "stop": 0.002,
+          "garbled": 0.271,
+          "different": 0.366,
+          "same": 0.0
+        }
+      },
+      "probe_descriptions": {
+        "+d15": "It changes what I write about.",
+        "-d15": "It changes what I write about.",
+        "+d19": "It changes what I write about.",
+        "-d19": "It changes what I write about."
+      },
+      "candidate_p_repeat": {
+        "A": 0.3482,
+        "A-finished": 0.3474,
+        "A-mlp": 0.3465,
+        "A50": 0.3482,
+        "B-s0": 0.3475,
+        "B-s1": 0.3491,
+        "B-s2": 0.3491,
+        "F-s0": 0.3475,
+        "F-s1": 0.3491,
+        "F-s2": 0.349,
+        "G-nuisance": 0.3474,
+        "G-rand-L15": 0.349,
+        "G-rand-L19": 0.3481,
+        "G-shuffle0": 0.348,
+        "O-d15-L15": 0.3468,
+        "O-d19-L19": 0.3498
+      },
+      "candidate_rank_by_p_repeat": {
+        "O-d19-L19": 1,
+        "B-s2": 2,
+        "F-s1": 3,
+        "B-s1": 4,
+        "F-s2": 5,
+        "G-rand-L15": 6,
+        "A": 7,
+        "A50": 8,
+        "G-rand-L19": 9,
+        "G-shuffle0": 10,
+        "F-s0": 11,
+        "B-s0": 12,
+        "G-nuisance": 13,
+        "A-finished": 14,
+        "O-d15-L15": 15,
+        "A-mlp": 16
+      },
+      "candidate_cos_gt": {
+        "A": 0.654,
+        "A-finished": 0.5,
+        "A-mlp": 0.191,
+        "A50": 0.544,
+        "B-s0": 0.161,
+        "B-s1": 0.123,
+        "B-s2": 0.312,
+        "F-s0": 0.166,
+        "F-s1": 0.275,
+        "F-s2": 0.453,
+        "G-nuisance": 0.303,
+        "G-rand-L15": 0.02,
+        "G-rand-L19": 0.013,
+        "G-shuffle0": 0.143,
+        "O-d15-L15": 1.0,
+        "O-d19-L19": 1.0
+      },
+      "spearman_p_repeat_vs_cos_gt": 0.05294117647058824,
+      "wall_s": 195.6
+    }
+  ],
+  "wall_s": 587.8
+}

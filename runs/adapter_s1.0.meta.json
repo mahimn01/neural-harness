@@ -1,0 +1,23 @@
+{
+  "tag": "adapter_s1.0",
+  "arm": "adapter@1.0",
+  "n": 100,
+  "subset_seed": 0,
+  "sample_seed": 0,
+  "max_tokens": 8192,
+  "think_budget": null,
+  "thinking": true,
+  "batch": 32,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 1043.5,
+  "gen_tokens": 765625,
+  "agg_tok_s": 733.7,
+  "accuracy": 0.15,
+  "hit_cap_share": 0.85,
+  "median_tokens": 8192.0
+}

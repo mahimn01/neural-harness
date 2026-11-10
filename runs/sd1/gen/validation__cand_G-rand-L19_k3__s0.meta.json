@@ -1,0 +1,28 @@
+{
+  "tag": "validation__cand_G-rand-L19_k3__s0",
+  "arm": "cand:G-rand-L19@3",
+  "arm_desc": {
+    "kind": "candidate",
+    "name": "G-rand-L19",
+    "k": 3.0,
+    "layer": 19
+  },
+  "split": "validation",
+  "n": 64,
+  "seed": 0,
+  "max_tokens": 8192,
+  "batch": 64,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 496.0,
+  "gen_tokens": 510613,
+  "agg_tok_s": 1029.5,
+  "accuracy": 0.046875,
+  "hit_cap": 61,
+  "loop": 45,
+  "median_tokens": 8192.0
+}

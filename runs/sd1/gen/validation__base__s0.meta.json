@@ -1,0 +1,25 @@
+{
+  "tag": "validation__base__s0",
+  "arm": "base",
+  "arm_desc": {
+    "kind": "base"
+  },
+  "split": "validation",
+  "n": 64,
+  "seed": 0,
+  "max_tokens": 8192,
+  "batch": 64,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 922.6,
+  "gen_tokens": 503399,
+  "agg_tok_s": 545.6,
+  "accuracy": 0.078125,
+  "hit_cap": 59,
+  "loop": 36,
+  "median_tokens": 8192.0
+}

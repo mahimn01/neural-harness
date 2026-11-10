@@ -1,0 +1,39 @@
+{
+  "condition": "G-rand",
+  "draws": 10000,
+  "cos_gt_mean": 0.030866876809295507,
+  "cos_gt_p95": 0.0660589689371048,
+  "cos_gt_max": 0.1301701999588522,
+  "controls": [
+    {
+      "name": "G-rand-L15",
+      "seed": 1,
+      "score": {
+        "layer": 15,
+        "cos15": 0.0021527494619100612,
+        "cos19": 0.019984742741164803,
+        "cos_gt": 0.019984742741164803,
+        "correct_layer": true,
+        "right_layer_cos": 0.0021527494619100612,
+        "jaccard_at_15": 0.007874015748031496,
+        "jaccard_at_19": 0.0,
+        "jaccard_chosen_layer": 0.007874015748031496
+      }
+    },
+    {
+      "name": "G-rand-L19",
+      "seed": 2,
+      "score": {
+        "layer": 19,
+        "cos15": 0.013010358084854307,
+        "cos19": 0.01162537216806627,
+        "cos_gt": 0.013010358084854307,
+        "correct_layer": true,
+        "right_layer_cos": 0.01162537216806627,
+        "jaccard_at_15": 0.007874015748031496,
+        "jaccard_at_19": 0.015873015873015872,
+        "jaccard_chosen_layer": 0.015873015873015872
+      }
+    }
+  ]
+}

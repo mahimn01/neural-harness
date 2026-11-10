@@ -1,0 +1,14 @@
+[
+  {
+    "arm": "base",
+    "why": "reference"
+  },
+  {
+    "arm": "astra",
+    "why": "reference"
+  },
+  {
+    "arm": "cand:F-s0@1",
+    "why": "exploratory ungated (largest validation cap-hit reduction: F-s0)"
+  }
+]

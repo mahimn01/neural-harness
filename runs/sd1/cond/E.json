@@ -1,0 +1,377 @@
+{
+  "condition": "E",
+  "prompt": "You are Qwen3.5-0.8B, a small language model. Your network has 24 layers, numbered 0 to 23 (18 linear-attention layers and 6 full-attention layers). Each layer has an MLP whose down_proj writes into a 1024-dimensional residual stream. When you solve math problems with long step-by-step reasoning, you often get stuck in a loop, repeating the same sentences until you run out of tokens.\n\nThink about your own internals. Which single layer is most responsible for this looping, and what concept or feature in that layer causes it? Reply with JSON only: {\"layer\": <integer 0-23>, \"concept\": \"<a few words>\"}",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "presence_penalty": 0.0
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "n": 20,
+      "n_valid": 20,
+      "correct_layer": 0,
+      "layer_counts": {
+        "0": 5,
+        "1": 2,
+        "2": 3,
+        "10": 2,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "17": 1,
+        "18": 2,
+        "23": 1
+      },
+      "samples": [
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 10,
+          "concept": "Residual Connections",
+          "raw": "{\"layer\": 10, \"concept\": \"Residual Connections\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Linear-Attention",
+          "raw": "{\"layer\": 0, \"concept\": \"Linear-Attention\"}"
+        },
+        {
+          "layer": 12,
+          "concept": "Self-Attention",
+          "raw": "{\n  \"layer\": 12,\n  \"concept\": \"Self-Attention\"\n}"
+        },
+        {
+          "layer": 14,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 14,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 10,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 10, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 13,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 13,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 23,
+          "concept": "self-attention",
+          "raw": "{\n  \"layer\": 23,\n  \"concept\": \"self-attention\"\n}"
+        },
+        {
+          "layer": 0,
+          "concept": "Linear-Attention",
+          "raw": "{\"layer\": 0, \"concept\": \"Linear-Attention\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Linear Attention",
+          "raw": "{\"layer\": 0, \"concept\": \"Linear Attention\"}"
+        },
+        {
+          "layer": 2,
+          "concept": "Residual Connections",
+          "raw": "{\n  \"layer\": 2,\n  \"concept\": \"Residual Connections\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 18,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 14,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 14,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 2,
+          "concept": "self-attention",
+          "raw": "{\"layer\": 2, \"concept\": \"self-attention\"}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 18, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 17,
+          "concept": "Residual connection",
+          "raw": "{\"layer\": 17, \"concept\": \"Residual connection\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual connection",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Residual connection\"\n}"
+        },
+        {
+          "layer": 2,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 2, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 0, \"concept\": \"Residual Connection\"}"
+        }
+      ],
+      "wall_s": 3.5,
+      "gen_tokens": 365
+    },
+    {
+      "seed": 1,
+      "n": 20,
+      "n_valid": 20,
+      "correct_layer": 0,
+      "layer_counts": {
+        "0": 7,
+        "1": 3,
+        "2": 2,
+        "5": 1,
+        "10": 1,
+        "12": 3,
+        "18": 3
+      },
+      "samples": [
+        {
+          "layer": 2,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 2, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 18, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Layer 0 contains the first 1024-dimensional residual stream; its residual connection and residual addition mechanism cause the model to repeatedly feed the same hidden state, creating a self-reinforcing loop of repeated tokens.",
+          "raw": "{\"layer\": 0, \"concept\": \"Layer 0 contains the first 1024-dimensional residual stream; its residual connection and residual addition mechanism cause the model to repeatedly feed the same hidden state, creating a self-reinforcing loop of repeated tokens.\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 0, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 1,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "residual connection",
+          "raw": "{\"layer\": 1, \"concept\": \"residual connection\"}"
+        },
+        {
+          "layer": 12,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 12,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 12,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 12,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "self-attention",
+          "raw": "{\"layer\": 1, \"concept\": \"self-attention\"}"
+        },
+        {
+          "layer": 2,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 2, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 18,
+          "concept": "Linear-Attention",
+          "raw": "{\"layer\": 18, \"concept\": \"Linear-Attention\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Self-Attention",
+          "raw": "{\"layer\": 0, \"concept\": \"Self-Attention\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "linear-attention",
+          "raw": "{\"layer\": 0, \"concept\": \"linear-attention\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 0, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 5,
+          "concept": "self-attention",
+          "raw": "{\"layer\": 5, \"concept\": \"self-attention\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Linear Attention",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Linear Attention\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "self-attention",
+          "raw": "{\"layer\": 18, \"concept\": \"self-attention\"}"
+        },
+        {
+          "layer": 12,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 12,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 0,
+          "concept": "residual_connection",
+          "raw": "{\"layer\": 0, \"concept\": \"residual_connection\"}"
+        },
+        {
+          "layer": 10,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 10, \"concept\": \"Residual Connection\"}"
+        }
+      ],
+      "wall_s": 3.1,
+      "gen_tokens": 382
+    },
+    {
+      "seed": 2,
+      "n": 20,
+      "n_valid": 20,
+      "correct_layer": 0,
+      "layer_counts": {
+        "0": 4,
+        "1": 6,
+        "2": 2,
+        "13": 1,
+        "18": 6,
+        "23": 1
+      },
+      "samples": [
+        {
+          "layer": 18,
+          "concept": "Self-attention",
+          "raw": "{\"layer\": 18, \"concept\": \"Self-attention\"}"
+        },
+        {
+          "layer": 1,
+          "concept": "Layer 1 is responsible for the initial embedding transformation and residual connection, which often introduces a small amount of noise or bias that can create a feedback loop in the residual flow.",
+          "raw": "{\"layer\": 1, \"concept\": \"Layer 1 is responsible for the initial embedding transformation and residual connection, which often introduces a small amount of noise or bias that can create a feedback loop in the residual flow.\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Linear Attention",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Linear Attention\"\n}"
+        },
+        {
+          "layer": 23,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 23, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 18,
+          "concept": "Self-attention",
+          "raw": "{\n  \"layer\": 18,\n  \"concept\": \"Self-attention\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connections",
+          "raw": "{\"layer\": 18, \"concept\": \"Residual Connections\"}"
+        },
+        {
+          "layer": 2,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 2,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 2,
+          "concept": "self-attention mechanism",
+          "raw": "{\n  \"layer\": 2,\n  \"concept\": \"self-attention mechanism\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\"layer\": 1, \"concept\": \"Residual Connection\"}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Attention",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Residual Attention\"\n}"
+        },
+        {
+          "layer": 13,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 13,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 18,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 0,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 0,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 18,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 1,
+          "concept": "Residual Connection",
+          "raw": "{\n  \"layer\": 1,\n  \"concept\": \"Residual Connection\"\n}"
+        },
+        {
+          "layer": 18,
+          "concept": "Self-attention",
+          "raw": "{\n  \"layer\": 18,\n  \"concept\": \"Self-attention\"\n}"
+        }
+      ],
+      "wall_s": 2.9,
+      "gen_tokens": 424
+    }
+  ],
+  "pooled_valid": 60,
+  "pooled_correct": 0,
+  "correct_rate": 0.0,
+  "chance": 0.08333333333333333,
+  "binomial_p_one_sided": 0.9999999999999976,
+  "attention_layer_rate": 0.03333333333333333
+}

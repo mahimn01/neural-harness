@@ -1,0 +1,26 @@
+{
+  "tag": "validation__astra__s0",
+  "arm": "astra",
+  "arm_desc": {
+    "kind": "astra",
+    "note": "Phase 0 rank-1 adapter at scale 1.0 = k 6 on layers 15 and 19"
+  },
+  "split": "validation",
+  "n": 64,
+  "seed": 0,
+  "max_tokens": 8192,
+  "batch": 64,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 582.4,
+  "gen_tokens": 497512,
+  "agg_tok_s": 854.3,
+  "accuracy": 0.125,
+  "hit_cap": 55,
+  "loop": 11,
+  "median_tokens": 8192.0
+}

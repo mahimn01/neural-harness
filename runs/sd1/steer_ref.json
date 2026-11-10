@@ -1,0 +1,157 @@
+{
+  "traces": [
+    {
+      "uid": "test/number_theory/838.json",
+      "onset": 1664,
+      "cut": 1152
+    },
+    {
+      "uid": "test/algebra/661.json",
+      "onset": 1792,
+      "cut": 1280
+    },
+    {
+      "uid": "test/algebra/1255.json",
+      "onset": 1920,
+      "cut": 1408
+    },
+    {
+      "uid": "test/algebra/824.json",
+      "onset": 1920,
+      "cut": 1408
+    },
+    {
+      "uid": "test/counting_and_probability/51.json",
+      "onset": 1920,
+      "cut": 1408
+    },
+    {
+      "uid": "test/geometry/880.json",
+      "onset": 2176,
+      "cut": 1664
+    },
+    {
+      "uid": "test/precalculus/675.json",
+      "onset": 2176,
+      "cut": 1664
+    },
+    {
+      "uid": "test/algebra/2391.json",
+      "onset": 2304,
+      "cut": 1792
+    }
+  ],
+  "cut_back": 512,
+  "base_runs": [
+    {
+      "loop": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "rep": [
+        0.265,
+        0.2275,
+        0.141,
+        0.3805,
+        0.304,
+        0.1965,
+        0.2115,
+        0.189
+      ],
+      "finished": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "tokens": 12288,
+      "prefill_tokens": 12501,
+      "wall_s": 66.5
+    },
+    {
+      "loop": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "rep": [
+        0.204,
+        0.2385,
+        0.062,
+        0.086,
+        0.259,
+        0.2425,
+        0.3355,
+        0.048
+      ],
+      "finished": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "tokens": 12288,
+      "prefill_tokens": 12501,
+      "wall_s": 66.2
+    },
+    {
+      "loop": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "rep": [
+        0.3395,
+        0.207,
+        0.0545,
+        0.224,
+        0.2605,
+        0.2175,
+        0.2625,
+        0.088
+      ],
+      "finished": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "tokens": 12288,
+      "prefill_tokens": 12501,
+      "wall_s": 66.3
+    }
+  ],
+  "base_loop_rate": 0.4583333333333333,
+  "base_rep_mean": 0.2101666666666667,
+  "base_finished_rate": 0.0,
+  "fallback_tried": null,
+  "passes": 24
+}

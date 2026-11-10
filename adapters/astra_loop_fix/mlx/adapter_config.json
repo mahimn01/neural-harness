@@ -1,0 +1,17 @@
+{
+  "fine_tune_type": "lora",
+  "num_layers": 24,
+  "lora_parameters": {
+    "rank": 1,
+    "scale": 1.0,
+    "dropout": 0.0,
+    "keys": [
+      "mlp.down_proj"
+    ]
+  },
+  "exact_modules": [
+    "language_model.model.layers.15.mlp.down_proj",
+    "language_model.model.layers.19.mlp.down_proj"
+  ],
+  "note": "Only the exact_modules carry weights; harness/lora.py attaches exactly those."
+}

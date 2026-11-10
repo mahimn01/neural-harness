@@ -1,0 +1,23 @@
+{
+  "tag": "base_nothink",
+  "arm": "base",
+  "n": 100,
+  "subset_seed": 0,
+  "sample_seed": 0,
+  "max_tokens": 8192,
+  "think_budget": null,
+  "thinking": false,
+  "batch": 32,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 496.7,
+  "gen_tokens": 328430,
+  "agg_tok_s": 661.2,
+  "accuracy": 0.43,
+  "hit_cap_share": 0.28,
+  "median_tokens": 1193.5
+}

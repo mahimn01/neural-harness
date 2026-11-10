@@ -1,0 +1,23 @@
+{
+  "tag": "pilot5_edited",
+  "arm": "edited",
+  "n": 5,
+  "subset_seed": 0,
+  "sample_seed": 0,
+  "max_tokens": 8192,
+  "think_budget": null,
+  "thinking": true,
+  "batch": 5,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 169.0,
+  "gen_tokens": 40960,
+  "agg_tok_s": 242.4,
+  "accuracy": 0.0,
+  "hit_cap_share": 1.0,
+  "median_tokens": 8192
+}
