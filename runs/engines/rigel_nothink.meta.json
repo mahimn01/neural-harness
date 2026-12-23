@@ -1,0 +1,24 @@
+{
+  "tag": "engines/rigel_nothink",
+  "arm": "base",
+  "engine": "rigel",
+  "n": 100,
+  "subset_seed": 0,
+  "sample_seed": 0,
+  "max_tokens": 8192,
+  "think_budget": null,
+  "thinking": false,
+  "batch": 32,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 188.6,
+  "gen_tokens": 325954,
+  "agg_tok_s": 1727.9,
+  "accuracy": 0.49,
+  "hit_cap_share": 0.23,
+  "median_tokens": 1417.0
+}

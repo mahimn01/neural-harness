@@ -1,0 +1,24 @@
+{
+  "tag": "engines/mlx_think",
+  "arm": "base",
+  "engine": "mlx",
+  "n": 100,
+  "subset_seed": 0,
+  "sample_seed": 0,
+  "max_tokens": 8192,
+  "think_budget": null,
+  "thinking": true,
+  "batch": 32,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "wall_s": 964.4,
+  "gen_tokens": 800971,
+  "agg_tok_s": 830.5,
+  "accuracy": 0.06,
+  "hit_cap_share": 0.95,
+  "median_tokens": 8192.0
+}

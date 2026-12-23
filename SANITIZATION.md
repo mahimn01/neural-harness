@@ -19,3 +19,7 @@ The 37,432-byte adapter is included. Full pretrained/edited checkpoints are not.
 Before the initial public commit, all included text/JSON records were checked for private usernames, absolute home-directory paths, unrelated integration references, unexpected email addresses and structured credential values. Gitleaks 8.30.1 was run with full redaction; no secret findings remained. Matches for `token` in the numerical records are token counts/budgets, not authentication values. Credential-variable names and literal redaction/detection prefixes in safety code are configuration or protection logic, not credentials.
 
 The fresh release commit identifies the distributed files; the maintainer keeps per-file SHA-256 checksums outside the public tree. Third-party notices and license text are preserved. Validation/scan reports with local execution paths are kept outside this public tree.
+
+## Added on 23 December 2026
+
+This update adds the option to run on rigel (`harness/generate_rigel.py`, `verify_rigel.py` and `--engine` in `run_eval.py` and `sd1/run_arm.py`) and four new runs in `runs/engines/`. Unlike the original export, these four runs are new inference. They were made for the speed comparison in the README, and no result of the essay rests on them. No earlier record was changed. The full generated texts of the new runs are left out, like all others. The secret scan was repeated on the whole tree, the other checks on the new and changed files, see SCAN_RESULTS.md.
