@@ -10,7 +10,7 @@ What it does
      </think> after that many thinking tokens and lets the model answer.
   4. Grades the last \\boxed{} with harness/grader.py.
 
-Run:    .venv/bin/python run_eval.py --arm base [--n 100] [--think-budget 6000] [--tag base_budget6k]
+Run:    .venv/bin/python run_eval.py --arm base [--n 100] [--think-budget 6000] [--tag base_budget6k] [--engine rigel]
 Writes: runs/<tag>.jsonl          one line per problem (metrics + answer tail)
         runs/<tag>.text.jsonl.gz  full generated text per problem
         runs/<tag>.meta.json      arm settings, wall-clock, throughput
@@ -30,7 +30,7 @@ from pathlib import Path
 import mlx.core as mx
 from datasets import load_dataset
 
-from harness.generate import THINK_CLOSE, chat_prompt, generate_all
+from harness.generate import THINK_CLOSE, chat_prompt
 from harness.grader import grade
 from harness.model import load_arm
 from harness.sampling import BLOG_SAMPLING
@@ -65,9 +65,14 @@ def main() -> None:
     ap.add_argument("--think-budget", type=int)
     ap.add_argument("--no-thinking", action="store_true")
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--engine", choices=["mlx", "rigel"], default="mlx", help="rigel is faster, see harness/generate_rigel.py")
     args = ap.parse_args()
-    tag = args.tag or args.arm.replace("@", "_s")
+    tag = args.tag or args.arm.replace("@", "_s") + ("_rigel" if args.engine == "rigel" else "")
     RUNS.mkdir(exist_ok=True)
+    if args.engine == "rigel":
+        from harness.generate_rigel import generate_all
+    else:
+        from harness.generate import generate_all
 
     rows = load_subset(args.n, args.subset_seed)
     model, tok = load_arm(args.arm)
@@ -105,7 +110,7 @@ def main() -> None:
             f.write(json.dumps(t) + "\n")
     total = sum(r["tokens"] for r in records)
     meta = {
-        "tag": tag, "arm": args.arm, "n": len(records), "subset_seed": args.subset_seed,
+        "tag": tag, "arm": args.arm, "engine": args.engine, "n": len(records), "subset_seed": args.subset_seed,
         "sample_seed": args.sample_seed, "max_tokens": args.max_tokens, "think_budget": args.think_budget,
         "thinking": not args.no_thinking, "batch": args.batch, "sampling": BLOG_SAMPLING,
         "wall_s": round(wall, 1), "gen_tokens": total, "agg_tok_s": round(total / wall, 1),

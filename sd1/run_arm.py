@@ -11,7 +11,7 @@ What it does
   4. Grades the last \\boxed{}, flags cap hits and loops (Phase 0's zlib loop detector:
      the last 1k/2k/4k characters compress to < 0.2 of their size).
 
-Run:     .venv/bin/python sd1/run_arm.py --split validation --arm base --seed 0 [--batch 64]
+Run:     .venv/bin/python sd1/run_arm.py --split validation --arm base --seed 0 [--batch 64] [--engine rigel]
 Writes:  runs/sd1/gen/<tag>.jsonl, <tag>.text.jsonl.gz (text + token ids), <tag>.meta.json.
          Skips (exit 0) if <tag>.meta.json already exists. Nothing else is changed.
 """
@@ -31,7 +31,7 @@ from datasets import load_dataset
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from harness.generate import chat_prompt, generate_all  # noqa: E402
+from harness.generate import chat_prompt  # noqa: E402
 from harness.grader import grade  # noqa: E402
 from harness.model import load_arm  # noqa: E402
 from harness.sampling import BLOG_SAMPLING  # noqa: E402
@@ -73,13 +73,18 @@ def main() -> None:
     ap.add_argument("--tag")
     ap.add_argument("--max-tokens", type=int, default=8192)
     ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--engine", choices=["mlx", "rigel"], default="mlx", help="rigel is faster, see harness/generate_rigel.py")
     args = ap.parse_args()
-    tag = args.tag or f"{args.split}__{args.arm.replace(':', '_').replace('@', '_k')}__s{args.seed}"
+    tag = args.tag or ("rigel__" if args.engine == "rigel" else "") + f"{args.split}__{args.arm.replace(':', '_').replace('@', '_k')}__s{args.seed}"
     GEN.mkdir(parents=True, exist_ok=True)
     if (GEN / f"{tag}.meta.json").exists():
         print(f"skip {tag} (done)")
         return
 
+    if args.engine == "rigel":
+        from harness.generate_rigel import generate_all
+    else:
+        from harness.generate import generate_all
     rows = problems(args.split)
     model, tok, desc = load_model(args.arm)
     prompts = [chat_prompt(tok, r["problem"]) for r in rows]
@@ -110,7 +115,7 @@ def main() -> None:
             f.write(json.dumps(rec) + "\n")
     total = sum(r["tokens"] for r in records)
     n = len(records)
-    meta = {"tag": tag, "arm": args.arm, "arm_desc": desc, "split": args.split, "n": n, "seed": args.seed,
+    meta = {"tag": tag, "arm": args.arm, "engine": args.engine, "arm_desc": desc, "split": args.split, "n": n, "seed": args.seed,
             "max_tokens": args.max_tokens, "batch": args.batch, "sampling": BLOG_SAMPLING,
             "wall_s": round(wall, 1), "gen_tokens": total, "agg_tok_s": round(total / wall, 1),
             "accuracy": sum(r["correct"] for r in records) / n,

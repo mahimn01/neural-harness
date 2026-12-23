@@ -20,3 +20,6 @@ reproduced/
 !adapters/astra_loop_fix/mlx/adapters.safetensors
 
 .hypothesis/
+
+# Full generated texts (run_eval.py, sd1/run_arm.py) stay local, see SANITIZATION.md
+*.text.jsonl.gz
